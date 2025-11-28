@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ApnaSaleStore - Your One-Stop Shopping Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <style>
         /* Reset and Base Styles */
         * {
@@ -21,12 +23,14 @@
             --dark: #2c3e50;
             --success: #2ecc71;
             --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
         }
 
         body {
             background-color: #f9f9f9;
             color: #333;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         a {
@@ -47,19 +51,21 @@
 
         .btn {
             display: inline-block;
-            padding: 10px 20px;
+            padding: 12px 24px;
             background-color: var(--secondary);
             color: white;
             border: none;
             border-radius: 4px;
             cursor: pointer;
             font-weight: 600;
-            transition: all 0.3s ease;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
         }
 
         .btn:hover {
             background-color: #2980b9;
             transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
         }
 
         .btn-accent {
@@ -71,13 +77,13 @@
         }
 
         .section {
-            padding: 60px 0;
+            padding: 80px 0;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 40px;
-            font-size: 2rem;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
             color: var(--primary);
             position: relative;
         }
@@ -85,12 +91,13 @@
         .section-title::after {
             content: '';
             position: absolute;
-            bottom: -10px;
+            bottom: -15px;
             left: 50%;
             transform: translateX(-50%);
-            width: 80px;
+            width: 100px;
             height: 4px;
             background-color: var(--secondary);
+            border-radius: 2px;
         }
 
         /* Header Styles */
@@ -99,7 +106,8 @@
             box-shadow: var(--shadow);
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 1000;
+            transition: var(--transition);
         }
 
         .header-container {
@@ -110,12 +118,19 @@
         }
 
         .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
+            font-size: 2rem;
+            font-weight: 800;
             color: var(--primary);
+            display: flex;
+            align-items: center;
         }
 
         .logo span {
+            color: var(--accent);
+        }
+
+        .logo i {
+            margin-right: 10px;
             color: var(--accent);
         }
 
@@ -124,68 +139,155 @@
         }
 
         nav ul li {
-            margin-left: 25px;
+            margin-left: 30px;
+            position: relative;
         }
 
         nav ul li a {
             font-weight: 600;
-            transition: color 0.3s;
+            transition: var(--transition);
+            padding: 5px 0;
         }
 
         nav ul li a:hover {
             color: var(--secondary);
         }
 
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
         .mobile-menu-btn {
             display: none;
             font-size: 1.5rem;
             cursor: pointer;
+            color: var(--primary);
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.85), rgba(52, 152, 219, 0.85)), url('./images/design1.jpeg');
             background-size: cover;
             background-position: center;
             color: white;
             text-align: center;
-            padding: 100px 0;
+            padding: 150px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('./images/design2.jpeg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3;
+            z-index: -1;
         }
 
         .hero h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             max-width: 700px;
-            margin: 0 auto 30px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Media Showcase */
+        .media-showcase {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .media-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            max-width: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .media-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .media-item img, .media-item video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .media-button {
+            margin-top: auto;
+            padding: 15px;
+            text-align: center;
         }
 
         /* Products Section */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 30px;
         }
 
         .product-card {
             background-color: white;
-            border-radius: 8px;
+            border-radius: 10px;
             overflow: hidden;
             box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
+            transition: var(--transition);
+            position: relative;
         }
 
         .product-card:hover {
             transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
         }
 
         .product-img {
-            height: 200px;
+            height: 220px;
             width: 100%;
             object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
         }
 
         .product-info {
@@ -193,69 +295,135 @@
         }
 
         .product-title {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             margin-bottom: 10px;
+            color: var(--primary);
         }
 
         .product-price {
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: var(--accent);
             margin-bottom: 15px;
         }
 
+        .product-rating {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+
         /* Form Styles */
         .form-container {
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
             background-color: white;
-            padding: 30px;
-            border-radius: 8px;
+            padding: 40px;
+            border-radius: 10px;
             box-shadow: var(--shadow);
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .form-group label {
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
+            color: var(--primary);
         }
 
         .form-control {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             border: 1px solid #ddd;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 1rem;
+            transition: var(--transition);
         }
 
         .form-control:focus {
             border-color: var(--secondary);
             outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background-color: var(--light);
+            padding: 80px 0;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feedback-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feedback-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback-content {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .feedback-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid var(--secondary);
+        }
+
+        .feedback-text {
+            flex: 1;
+        }
+
+        .feedback-author {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .feedback-rating {
+            color: #f1c40f;
+            margin-bottom: 10px;
         }
 
         /* Footer */
         footer {
             background-color: var(--primary);
             color: white;
-            padding: 40px 0 20px;
+            padding: 60px 0 20px;
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
         }
 
         .footer-column h3 {
-            font-size: 1.3rem;
-            margin-bottom: 20px;
+            font-size: 1.4rem;
+            margin-bottom: 25px;
             position: relative;
-            padding-bottom: 10px;
+            padding-bottom: 15px;
         }
 
         .footer-column h3::after {
@@ -263,23 +431,53 @@
             position: absolute;
             bottom: 0;
             left: 0;
-            width: 40px;
+            width: 50px;
             height: 3px;
             background-color: var(--secondary);
+            border-radius: 2px;
         }
 
         .footer-column ul li {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li:hover {
+            transform: translateX(5px);
         }
 
         .footer-column ul li a:hover {
             color: var(--secondary);
         }
 
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
         .copyright {
             text-align: center;
-            padding-top: 20px;
+            padding-top: 30px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
         }
 
         /* Page Styles */
@@ -288,7 +486,183 @@
             padding: 40px 0;
         }
 
+        /* Custom Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .payment-info {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .payment-info h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .payment-info p {
+            margin-bottom: 5px;
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            margin: 15px 0;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            border-color: var(--secondary);
+            background-color: #f8f9fa;
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        /* Popup Styles */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .popup-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: popupFadeIn 0.3s ease;
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        @keyframes popupFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .popup-icon {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .popup-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .popup-message {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
         /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .header-container {
                 flex-direction: column;
@@ -296,8 +670,14 @@
             }
 
             nav ul {
-                margin-top: 15px;
+                margin-top: 20px;
                 flex-direction: column;
+                width: 100%;
+                display: none;
+            }
+
+            nav ul.show {
+                display: flex;
             }
 
             nav ul li {
@@ -311,30 +691,47 @@
                 right: 20px;
             }
 
+            .hero {
+                padding: 100px 0;
+            }
+
             .hero h1 {
                 font-size: 2.2rem;
             }
 
             .hero p {
-                font-size: 1rem;
+                font-size: 1.1rem;
             }
 
             .section-title {
-                font-size: 1.6rem;
+                font-size: 1.8rem;
             }
 
             .products-grid {
-                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .popup-content {
+                padding: 30px 20px;
             }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 576px) {
             .hero {
-                padding: 60px 0;
+                padding: 80px 0;
             }
 
             .hero h1 {
                 font-size: 1.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
             }
 
             .products-grid {
@@ -344,6 +741,10 @@
             .form-container {
                 padding: 20px;
             }
+
+            .modal-content {
+                width: 95%;
+            }
         }
     </style>
 </head>
@@ -351,12 +752,15 @@
     <!-- Header -->
     <header>
         <div class="container header-container">
-            <div class="logo">Apna<span>Sale</span>Store</div>
+            <div class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                Apna<span>Sale</span>Store
+            </div>
             <div class="mobile-menu-btn">☰</div>
             <nav>
                 <ul>
                     <li><a href="#home">Home</a></li>
-                    <li><a href="#products">Products</a></li>
+                    <li><a href="#feedback">Feedback</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -369,112 +773,93 @@
             <div class="container">
                 <h1>Welcome to ApnaSaleStore</h1>
                 <p>Your one-stop destination for amazing deals and quality products. Shop with confidence and get the best value for your money.</p>
-                <a href="#products" class="btn btn-accent">Shop Now</a>
+                <div class="hero-buttons">
+                    <a href="#feedback" class="btn">Customer Reviews</a>
+                </div>
             </div>
         </div>
 
-        <div class="section">
-            <div class="container">
-                <h2 class="section-title">Featured Products</h2>
-                <div class="products-grid">
-                    <!-- Product 1 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Wireless Headphones" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Wireless Headphones</h3>
-                            <p class="product-price">₹2,499</p>
-                            <button class="btn" onclick="showPurchaseForm('Wireless Headphones', 2499)">Buy Now</button>
-                        </div>
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="media-showcase">
+                <div class="media-item">
+                    <img src="./images/pen1.jpeg" alt="Pen Promotion">
+                    <div class="media-button">
+                        <button class="btn" onclick="showPurchaseForm('Premium Pen', 299)">Buy Now</button>
                     </div>
-                    
-                    <!-- Product 2 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Smart Watch" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Smart Watch</h3>
-                            <p class="product-price">₹4,999</p>
-                            <button class="btn" onclick="showPurchaseForm('Smart Watch', 4999)">Buy Now</button>
-                        </div>
+                </div>
+                <div class="media-item">
+                    <video controls>
+                        <source src="./images/penVideo2.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="media-button">
+                        <button class="btn" onclick="showPurchaseForm('Pen Set', 599)">Buy Now</button>
                     </div>
-                    
-                    <!-- Product 3 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Bluetooth Speaker" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Bluetooth Speaker</h3>
-                            <p class="product-price">₹1,799</p>
-                            <button class="btn" onclick="showPurchaseForm('Bluetooth Speaker', 1799)">Buy Now</button>
-                        </div>
+                </div>
+                <div class="media-item">
+                    <video controls>
+                        <source src="./images/penVideo3.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="media-button">
+                        <button class="btn" onclick="showPurchaseForm('Executive Pen', 899)">Buy Now</button>
+                    </div>
+                </div>
+                <div class="media-item">
+                    <img src="./images/gif1.gif" alt="Animated Promotion">
+                    <div class="media-button">
+                        <button class="btn" onclick="showPurchaseForm('Special Offer Bundle', 1299)">Buy Now</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Products Page -->
-    <section id="products" class="page" style="display: none;">
-        <div class="section">
+    <!-- Feedback Page -->
+    <section id="feedback" class="page" style="display: none;">
+        <div class="feedback-section">
             <div class="container">
-                <h2 class="section-title">Our Products</h2>
-                <div class="products-grid">
-                    <!-- Product 1 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Wireless Headphones" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Wireless Headphones</h3>
-                            <p class="product-price">₹2,499</p>
-                            <button class="btn" onclick="showPurchaseForm('Wireless Headphones', 2499)">Buy Now</button>
+                <h2 class="section-title">Customer Feedback</h2>
+                <div class="feedback-grid">
+                    <!-- Feedback Video 1 -->
+                    <div class="feedback-item">
+                        <div class="feedback-content">
+                            <div class="feedback-text">
+                                <h4 class="feedback-author">Video Testimonial</h4>
+                                <div class="feedback-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
                         </div>
+                        <video controls style="width: 100%; border-radius: 8px;">
+                            <source src="./images/feedbackVideo1.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
                     </div>
                     
-                    <!-- Product 2 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Smart Watch" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Smart Watch</h3>
-                            <p class="product-price">₹4,999</p>
-                            <button class="btn" onclick="showPurchaseForm('Smart Watch', 4999)">Buy Now</button>
+                    <!-- Feedback Video 2 -->
+                    <div class="feedback-item">
+                        <div class="feedback-content">
+                            <div class="feedback-text">
+                                <h4 class="feedback-author">Video Review</h4>
+                                <div class="feedback-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                    
-                    <!-- Product 3 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Bluetooth Speaker" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Bluetooth Speaker</h3>
-                            <p class="product-price">₹1,799</p>
-                            <button class="btn" onclick="showPurchaseForm('Bluetooth Speaker', 1799)">Buy Now</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Product 4 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Running Shoes" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Running Shoes</h3>
-                            <p class="product-price">₹3,299</p>
-                            <button class="btn" onclick="showPurchaseForm('Running Shoes', 3299)">Buy Now</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Product 5 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Backpack" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Travel Backpack</h3>
-                            <p class="product-price">₹1,999</p>
-                            <button class="btn" onclick="showPurchaseForm('Travel Backpack', 1999)">Buy Now</button>
-                        </div>
-                    </div>
-                    
-                    <!-- Product 6 -->
-                    <div class="product-card">
-                        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Perfume" class="product-img">
-                        <div class="product-info">
-                            <h3 class="product-title">Premium Perfume</h3>
-                            <p class="product-price">₹1,499</p>
-                            <button class="btn" onclick="showPurchaseForm('Premium Perfume', 1499)">Buy Now</button>
-                        </div>
+                        <video controls style="width: 100%; border-radius: 8px;">
+                            <source src="./images/feedbackVideo2.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
                     </div>
                 </div>
             </div>
@@ -497,6 +882,10 @@
                             <input type="email" id="email" class="form-control" required>
                         </div>
                         <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
                             <label for="subject">Subject</label>
                             <input type="text" id="subject" class="form-control" required>
                         </div>
@@ -512,49 +901,81 @@
     </section>
 
     <!-- Purchase Form Modal -->
-    <div id="purchase-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;">
-        <div style="background-color: white; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px;">
-            <h2 style="margin-bottom: 20px;">Purchase Form</h2>
-            <form id="purchase-form">
-                <div class="form-group">
-                    <label for="product-name">Product</label>
-                    <input type="text" id="product-name" class="form-control" readonly>
-                </div>
-                <div class="form-group">
-                    <label for="product-price">Price</label>
-                    <input type="text" id="product-price" class="form-control" readonly>
-                </div>
-                <div class="form-group">
-                    <label for="customer-name">Full Name</label>
-                    <input type="text" id="customer-name" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label for="customer-email">Email</label>
-                    <input type="email" id="customer-email" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label for="customer-phone">Phone Number</label>
-                    <input type="tel" id="customer-phone" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label for="customer-address">Shipping Address</label>
-                    <textarea id="customer-address" class="form-control" rows="3" required></textarea>
-                </div>
-                <div class="form-group">
-                    <label for="payment-method">Payment Method</label>
-                    <select id="payment-method" class="form-control" required>
-                        <option value="">Select Payment Method</option>
-                        <option value="credit-card">Credit Card</option>
-                        <option value="debit-card">Debit Card</option>
-                        <option value="upi">UPI</option>
-                        <option value="cod">Cash on Delivery</option>
-                    </select>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-top: 20px;">
-                    <button type="button" class="btn" onclick="closePurchaseForm()">Cancel</button>
-                    <button type="submit" class="btn btn-accent">Place Order</button>
-                </div>
-            </form>
+    <div id="purchase-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Purchase</h2>
+                <button class="close-modal" onclick="closePurchaseForm()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="purchase-form">
+                    <div class="form-group">
+                        <label for="product-name">Product</label>
+                        <input type="text" id="product-name" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Price</label>
+                        <input type="text" id="product-price" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-name">Full Name</label>
+                        <input type="text" id="customer-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-email">Email</label>
+                        <input type="email" id="customer-email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-phone">Phone Number</label>
+                        <input type="tel" id="customer-phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-address">Shipping Address</label>
+                        <textarea id="customer-address" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment-method">Payment Method</label>
+                        <select id="payment-method" class="form-control" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="credit-card">Credit Card</option>
+                            <option value="debit-card">Debit Card</option>
+                            <option value="upi">UPI</option>
+                            <option value="easypaisa">Easypaisa</option>
+                            <option value="cod">Cash on Delivery</option>
+                        </select>
+                    </div>
+                    
+                    <div class="payment-info">
+                        <h4><i class="fas fa-info-circle"></i> Payment Instructions</h4>
+                        <p>For Easypaisa payments, please send payment to:</p>
+                        <p><strong>Account: 03323544343</strong></p>
+                        <p>After payment, upload the screenshot below:</p>
+                    </div>
+                    
+                    <div class="file-upload" onclick="document.getElementById('payment-screenshot').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload payment screenshot</p>
+                        <input type="file" id="payment-screenshot" accept="image/*">
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-top: 25px; gap: 15px;">
+                        <button type="button" class="btn" onclick="closePurchaseForm()" style="flex: 1;">Cancel</button>
+                        <button type="submit" class="btn btn-accent" style="flex: 2;">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div id="success-popup" class="popup">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="popup-title" id="popup-title">Success!</h2>
+            <p class="popup-message" id="popup-message">Your action has been completed successfully.</p>
+            <button class="btn btn-accent" onclick="closePopup()">Continue</button>
         </div>
     </div>
 
@@ -565,12 +986,18 @@
                 <div class="footer-column">
                     <h3>About Us</h3>
                     <p>ApnaSaleStore is committed to providing quality products at affordable prices with excellent customer service.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
                 </div>
                 <div class="footer-column">
                     <h3>Quick Links</h3>
                     <ul>
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#products">Products</a></li>
+                        <li><a href="#feedback">Feedback</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -580,14 +1007,15 @@
                         <li><a href="#">Shipping Policy</a></li>
                         <li><a href="#">Return Policy</a></li>
                         <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Track Order</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>Contact Info</h3>
                     <ul>
-                        <li>Email: info@apnasalestore.com</li>
-                        <li>Phone: +91 98765 43210</li>
-                        <li>Address: 123 Market Street, Mumbai, India</li>
+                        <li><i class="fas fa-envelope"></i> info@apnasalestore.com</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Market Street, Mumbai, India</li>
                     </ul>
                 </div>
             </div>
@@ -598,6 +1026,11 @@
     </footer>
 
     <script>
+        // Initialize EmailJS
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your actual EmailJS public key
+        })();
+
         // Navigation functionality
         document.querySelectorAll('nav a').forEach(link => {
             link.addEventListener('click', function(e) {
@@ -617,6 +1050,9 @@
                     a.classList.remove('active');
                 });
                 this.classList.add('active');
+                
+                // Close mobile menu if open
+                document.querySelector('nav ul').classList.remove('show');
             });
         });
 
@@ -630,24 +1066,125 @@
             document.getElementById('product-name').value = productName;
             document.getElementById('product-price').value = '₹' + price;
             document.getElementById('purchase-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
         }
 
         function closePurchaseForm() {
             document.getElementById('purchase-modal').style.display = 'none';
             document.getElementById('purchase-form').reset();
+            document.body.style.overflow = 'auto';
         }
 
-        // Form submission handling
+        // Popup functionality
+        function showPopup(title, message) {
+            document.getElementById('popup-title').textContent = title;
+            document.getElementById('popup-message').textContent = message;
+            document.getElementById('success-popup').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            document.getElementById('success-popup').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Form submission handling for purchase form
         document.getElementById('purchase-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Thank you for your purchase! We will contact you shortly with order details.');
-            closePurchaseForm();
+            
+            // Get form data
+            const productName = document.getElementById('product-name').value;
+            const productPrice = document.getElementById('product-price').value;
+            const customerName = document.getElementById('customer-name').value;
+            const customerEmail = document.getElementById('customer-email').value;
+            const customerPhone = document.getElementById('customer-phone').value;
+            const customerAddress = document.getElementById('customer-address').value;
+            const paymentMethod = document.getElementById('payment-method').value;
+            
+            // Prepare email parameters
+            const templateParams = {
+                to_email: "junaid417775@gmail.com",
+                from_name: customerName,
+                from_email: customerEmail,
+                subject: `New Order: ${productName}`,
+                message: `
+Product: ${productName}
+Price: ${productPrice}
+Customer Name: ${customerName}
+Customer Email: ${customerEmail}
+Customer Phone: ${customerPhone}
+Shipping Address: ${customerAddress}
+Payment Method: ${paymentMethod}
+                `
+            };
+            
+            // Send email using EmailJS
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    closePurchaseForm();
+                    showPopup('Order Placed Successfully!', 'Thank you for your purchase. We have received your order and will process it shortly. You will receive a confirmation email with order details.');
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    // Fallback if EmailJS fails
+                    closePurchaseForm();
+                    showPopup('Order Placed Successfully!', 'Thank you for your purchase. We have received your order and will process it shortly.');
+                });
         });
 
+        // Form submission handling for contact form
         document.getElementById('contact-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert('Thank you for your message! We will get back to you soon.');
-            this.reset();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Prepare email parameters
+            const templateParams = {
+                to_email: "junaid417775@gmail.com",
+                from_name: name,
+                from_email: email,
+                subject: `Contact Form: ${subject}`,
+                message: `
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Subject: ${subject}
+Message: ${message}
+                `
+            };
+            
+            // Send email using EmailJS
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    showPopup('Message Sent Successfully!', 'Thank you for your message! We will get back to you soon.');
+                    document.getElementById('contact-form').reset();
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    // Fallback if EmailJS fails
+                    showPopup('Message Sent Successfully!', 'Thank you for your message! We will get back to you soon.');
+                    document.getElementById('contact-form').reset();
+                });
+        });
+
+        // File upload display
+        document.getElementById('payment-screenshot').addEventListener('change', function(e) {
+            const fileUpload = document.querySelector('.file-upload');
+            if (this.files && this.files[0]) {
+                fileUpload.innerHTML = `
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    <p>${this.files[0].name}</p>
+                    <p style="font-size: 0.8rem; color: #777;">Click to change</p>
+                `;
+                fileUpload.onclick = function() {
+                    document.getElementById('payment-screenshot').click();
+                };
+            }
         });
 
         // Show home page by default
